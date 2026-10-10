@@ -1,0 +1,7 @@
+# Keep *.pages.dev (production and per-deployment previews) out of search results.
+# The custom domain is the canonical site; this rule only matches pages.dev hosts.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
