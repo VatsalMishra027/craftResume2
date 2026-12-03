@@ -1,7 +1,7 @@
 ---
 /**
- * Three ways out of an editor: the print dialog for a PDF, a real .docx, and
- * the whole thing as plain text. Everything is produced in the browser.
+ * Ways out of an editor: the print dialog for a PDF, a real .docx, LaTeX (.tex)
+ * for resumes, and the whole thing as plain text. Everything is produced in the browser.
  *
  * The resume's menu carries one extra switch — whether to staple the cover
  * letter on as a second page. The letter's menu has nothing to attach, so it
@@ -69,6 +69,23 @@ const what = doc === 'cover' ? 'letter' : 'resume';
         <span class="dl-note">An editable document, not a picture of one.</span>
       </span>
     </button>
+
+    {
+      doc === 'resume' && (
+        <button type="button" class="dl-item" data-download="tex">
+          <span class="dl-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="size-4">
+              <path d="M9 1.8H4.4a1 1 0 0 0-1 1v10.4a1 1 0 0 0 1 1h7.2a1 1 0 0 0 1-1V5.4z" />
+              <path d="M5.5 9.6 4.2 10.8l1.3 1.2M10.5 9.6l1.3 1.2-1.3 1.2M8.4 9.2l-.8 3.2" />
+            </svg>
+          </span>
+          <span class="dl-text">
+            <span class="dl-title">LaTeX (.tex)</span>
+            <span class="dl-note">Clean Overleaf &amp; pdflatex source of this resume.</span>
+          </span>
+        </button>
+      )
+    }
 
     <button type="button" class="dl-item" data-download="copy">
       <span class="dl-icon" aria-hidden="true">

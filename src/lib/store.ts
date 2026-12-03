@@ -24,6 +24,11 @@ import {
   resolveFont,
   resolveFontSize,
 } from './fonts';
+import {
+  DEFAULT_LATEX_TEMPLATE,
+  resolveLatexTemplate,
+  type LatexTemplateId,
+} from './latex/types';
 
 const DATA_KEY = 'craftresume:data:v2';
 const LEGACY_DATA_KEY = 'craftresume:data:v1';
@@ -34,6 +39,10 @@ const SPLIT_KEY = 'craftresume:split:v1';
 const THEME_KEY = 'craftresume:theme:v1';
 const FONT_KEY = 'craftresume:font:v1';
 const FONT_SIZE_KEY = 'craftresume:fontsize:v1';
+const LATEX_SOURCE_KEY = 'craftresume:latex:v1';
+const LATEX_TEMPLATE_KEY = 'craftresume:latex-template:v1';
+const LATEX_CUSTOMIZED_KEY = 'craftresume:latex-customized:v1';
+const LATEX_SPLIT_KEY = 'craftresume:latex-split:v1';
 
 export function uid(prefix: string): string {
   return `${prefix}-${Math.random().toString(36).slice(2, 9)}`;
@@ -495,6 +504,95 @@ export function clearAll(): ResumeData {
     // Ignore.
   }
   return structuredClone(EMPTY_RESUME);
+}
+
+/* ---------------------------------------------------------------------------
+   LaTeX editor state. Stored locally so custom .tex edits persist across
+   reloads without ever leaving the browser.
+--------------------------------------------------------------------------- */
+export function loadLatexSource(): string | null {
+  try {
+    return localStorage.getItem(LATEX_SOURCE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function saveLatexSource(source: string): boolean {
+  try {
+    localStorage.setItem(LATEX_SOURCE_KEY, source);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function clearLatexSource(): void {
+  try {
+    localStorage.removeItem(LATEX_SOURCE_KEY);
+    localStorage.removeItem(LATEX_CUSTOMIZED_KEY);
+  } catch {
+    // Ignore.
+  }
+}
+
+export function loadLatexTemplate(): LatexTemplateId {
+  try {
+    return resolveLatexTemplate(localStorage.getItem(LATEX_TEMPLATE_KEY));
+  } catch {
+    return DEFAULT_LATEX_TEMPLATE;
+  }
+}
+
+export function saveLatexTemplate(id: string): void {
+  try {
+    localStorage.setItem(LATEX_TEMPLATE_KEY, resolveLatexTemplate(id));
+  } catch {
+    // Ignore.
+  }
+}
+
+export function isLatexCustomized(): boolean {
+  try {
+    return localStorage.getItem(LATEX_CUSTOMIZED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function setLatexCustomized(customized: boolean): void {
+  try {
+    if (customized) localStorage.setItem(LATEX_CUSTOMIZED_KEY, '1');
+    else localStorage.removeItem(LATEX_CUSTOMIZED_KEY);
+  } catch {
+    // Ignore.
+  }
+}
+
+export const LATEX_SPLIT_MIN = 22;
+export const LATEX_SPLIT_MAX = 56;
+export const LATEX_SPLIT_DEFAULT = 34;
+
+export function clampLatexSplit(value: number): number {
+  if (!Number.isFinite(value)) return LATEX_SPLIT_DEFAULT;
+  return Math.min(LATEX_SPLIT_MAX, Math.max(LATEX_SPLIT_MIN, Math.round(value * 10) / 10));
+}
+
+export function loadLatexSplit(): number {
+  try {
+    const raw = localStorage.getItem(LATEX_SPLIT_KEY);
+    return raw === null ? LATEX_SPLIT_DEFAULT : clampLatexSplit(Number(raw));
+  } catch {
+    return LATEX_SPLIT_DEFAULT;
+  }
+}
+
+export function saveLatexSplit(value: number): void {
+  try {
+    localStorage.setItem(LATEX_SPLIT_KEY, String(clampLatexSplit(value)));
+  } catch {
+    // Ignore.
+  }
 }
 
 export { EMPTY_COVER_LETTER, EMPTY_RESUME, SAMPLE_RESUME };

@@ -8,6 +8,7 @@ const PAGES: { path: string; priority: string; changefreq: string }[] = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/templates', priority: '0.9', changefreq: 'weekly' },
   { path: '/editor', priority: '0.8', changefreq: 'monthly' },
+  { path: '/latex', priority: '0.8', changefreq: 'monthly' },
   { path: '/cover-letter-templates', priority: '0.7', changefreq: 'monthly' },
   { path: '/cover-letter', priority: '0.6', changefreq: 'monthly' },
   { path: '/import', priority: '0.6', changefreq: 'monthly' },

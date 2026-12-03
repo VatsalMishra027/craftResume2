@@ -1,0 +1,449 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Logo from '../components/Logo.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { LATEX_SNIPPETS, LATEX_TEMPLATES } from '../lib/latex';
+import '../styles/resume.css';
+import '../styles/editor.css';
+import '../styles/latex-sheet.css';
+---
+
+<Layout
+  title="LaTeX Resume Editor — Live A4 Preview & PDF | Free Resume Maker AI"
+  description="Edit your resume in LaTeX right in your browser with autocomplete, live diagnostics, instant A4 preview, PDF-to-LaTeX import, and clean PDF export."
+  bare
+>
+  <div class="flex h-dvh flex-col">
+    <!-- Top bar -->
+    <header
+      class="editor-bar glass-bar glass-edge flex flex-none flex-wrap items-center justify-between gap-x-2.5 gap-y-2 px-3 py-2 sm:h-14 sm:flex-nowrap sm:px-5 sm:py-0"
+    >
+      <Logo compact class="mr-auto sm:mr-3 [&>span:last-child]:hidden xl:[&>span:last-child]:inline" />
+
+      <div class="bar-tools relative order-last flex w-full items-center justify-between gap-1.5 sm:static sm:order-none sm:mr-auto sm:w-auto sm:justify-start">
+        <div class="contents">
+          <!-- Starter template picker -->
+          <div class="relative" data-menu="latex-template">
+            <button type="button" data-menu-button aria-expanded="false" class="bar-button">
+              <svg viewBox="0 0 16 16" fill="none" class="size-3.5 text-ink-muted" aria-hidden="true">
+                <path
+                  d="M8 1.8 14.2 5 8 8.2 1.8 5zM1.8 8l6.2 3.2L14.2 8M1.8 11l6.2 3.2L14.2 11"
+                  stroke="currentColor"
+                  stroke-width="1.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="hidden max-w-[11rem] truncate sm:inline" data-latex-template-label>Jake's Resume (ATS)</span>
+              <span class="sm:hidden">Template</span>
+              <span class="text-ink-faint" aria-hidden="true">▾</span>
+            </button>
+
+            <div
+              data-menu-panel
+              hidden
+              class="menu-panel absolute left-0 top-11 z-40 max-h-[min(28rem,70vh)] w-[20.5rem] overflow-y-auto overscroll-contain p-1.5"
+            >
+              <p class="menu-group">LaTeX templates</p>
+              {
+                LATEX_TEMPLATES.map((tpl) => (
+                  <button
+                    type="button"
+                    data-latex-template={tpl.id}
+                    data-latex-template-name={tpl.name}
+                    aria-pressed="false"
+                    class="menu-item flex w-full items-start gap-2.5 text-left"
+                  >
+                    <span
+                      class="mt-1 size-3.5 flex-none rounded-full border border-line-strong"
+                      data-latex-template-tick
+                    />
+                    <span class="min-w-0 flex-1">
+                      <span class="block text-[13px] font-semibold tracking-[-0.01em]">
+                        {tpl.name}
+                      </span>
+                      <span class="mt-0.5 block text-[11px] leading-snug text-ink-muted">
+                        {tpl.tagline}
+                      </span>
+                      <span class="mt-0.5 block text-[10px] text-ink-faint">
+                        Best for: {tpl.bestFor}
+                      </span>
+                    </span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- Snippet insertion menu -->
+          <div class="relative" data-menu="latex-snippet">
+            <button type="button" data-menu-button aria-expanded="false" class="bar-button">
+              <svg viewBox="0 0 16 16" fill="none" class="size-3.5 text-ink-muted" aria-hidden="true">
+                <path
+                  d="M8 3.2v9.6M3.2 8h9.6"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span>Snippets</span>
+              <span class="text-ink-faint" aria-hidden="true">▾</span>
+            </button>
+
+            <div
+              data-menu-panel
+              hidden
+              class="menu-panel absolute left-0 top-11 z-40 max-h-[min(28rem,70vh)] w-[18.5rem] overflow-y-auto overscroll-contain p-1.5"
+            >
+              <p class="menu-group">Insert at cursor</p>
+              {
+                LATEX_SNIPPETS.map((snippet) => (
+                  <button
+                    type="button"
+                    data-latex-snippet={snippet.id}
+                    class="menu-item flex w-full flex-col items-start text-left"
+                  >
+                    <span class="text-[13px] font-semibold tracking-[-0.01em] text-ink">
+                      {snippet.label}
+                    </span>
+                    <span class="mt-0.5 text-[11px] leading-snug text-ink-muted">
+                      {snippet.description}
+                    </span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- Import & Sync dropdown -->
+          <div class="relative" data-menu="latex-import">
+            <button type="button" data-menu-button aria-expanded="false" class="bar-button">
+              <svg viewBox="0 0 16 16" fill="none" class="size-3.5 text-ink-muted" aria-hidden="true">
+                <path
+                  d="M8 10.8V2.8M8 2.8 5.4 5.4M8 2.8l2.6 2.6M2.8 10.6v2a1 1 0 0 0 1 1h8.4a1 1 0 0 0 1-1v-2"
+                  stroke="currentColor"
+                  stroke-width="1.3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Import / Sync</span>
+              <span class="text-ink-faint" aria-hidden="true">▾</span>
+            </button>
+
+            <div
+              data-menu-panel
+              hidden
+              class="menu-panel absolute left-0 top-11 z-40 w-[19.5rem] p-1.5 shadow-lift"
+            >
+              <button type="button" class="dl-item" data-latex-sync>
+                <span class="dl-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="size-4">
+                    <path d="M13.2 6.4A5.4 5.4 0 0 0 3.4 5M2.8 9.6A5.4 5.4 0 0 0 12.6 11M2.8 2.8v2.6h2.6M13.2 13.2v-2.6h-2.6" />
+                  </svg>
+                </span>
+                <span class="dl-text">
+                  <span class="dl-title">Sync from Resume Builder</span>
+                  <span class="dl-note">Generate .tex from your current visual draft.</span>
+                </span>
+              </button>
+
+              <label class="dl-item cursor-pointer">
+                <input
+                  type="file"
+                  accept=".tex,.ltx,.txt,text/x-tex,text/plain"
+                  data-latex-upload
+                  class="sr-only"
+                />
+                <span class="dl-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="size-4">
+                    <path d="M9 1.8H4.4a1 1 0 0 0-1 1v10.4a1 1 0 0 0 1 1h7.2a1 1 0 0 0 1-1V5.4z" />
+                    <path d="M5.5 9.6 4.2 10.8l1.3 1.2M10.5 9.6l1.3 1.2-1.3 1.2M8.4 9.2l-.8 3.2" />
+                  </svg>
+                </span>
+                <span class="dl-text">
+                  <span class="dl-title">Import .tex file</span>
+                  <span class="dl-note">Open a local Overleaf or LaTeX source file.</span>
+                </span>
+              </label>
+
+              <label class="dl-item cursor-pointer">
+                <input
+                  type="file"
+                  accept=".pdf,application/pdf"
+                  data-latex-upload-pdf
+                  class="sr-only"
+                />
+                <span class="dl-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="size-4">
+                    <path d="M9 1.8H4.4a1 1 0 0 0-1 1v10.4a1 1 0 0 0 1 1h7.2a1 1 0 0 0 1-1V5.4z" />
+                    <path d="M9 1.8v3.6h3.6M8 8v4m-2-2 2-2 2 2" />
+                  </svg>
+                </span>
+                <span class="dl-text">
+                  <span class="dl-title" data-latex-pdf-label>Import PDF → LaTeX</span>
+                  <span class="dl-note">Extract an existing PDF locally into editable .tex.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex shrink-0 items-center gap-2">
+        <a
+          href="/editor"
+          class="hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-line-strong hover:bg-paper-sunk"
+          title="Switch back to the visual form editor"
+        >
+          <span>Form editor</span>
+        </a>
+
+        <span class="hidden whitespace-nowrap text-xs text-ink-faint 2xl:inline" data-save-status>
+          Saved to this browser
+        </span>
+
+        <ThemeToggle />
+
+        <!-- Download menu -->
+        <div class="relative" data-menu="download">
+          <button
+            type="button"
+            data-menu-button
+            aria-expanded="false"
+            class="inline-flex h-9 shrink-0 whitespace-nowrap items-center gap-2 rounded-full bg-ink px-4 text-sm font-medium text-paper transition-transform duration-200 ease-(--ease-out-soft) hover:-translate-y-px active:translate-y-0"
+          >
+            <svg viewBox="0 0 16 16" fill="none" class="size-3.5" aria-hidden="true">
+              <path
+                d="M8 2.5v7m0 0L5.2 6.7M8 9.5l2.8-2.8M3 12.2h10"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="hidden sm:inline">Download</span>
+            <span class="opacity-70" aria-hidden="true">▾</span>
+          </button>
+
+          <div
+            data-menu-panel
+            hidden
+            class="dl-menu absolute right-0 top-11 z-40 w-[19.5rem] p-1.5 shadow-lift"
+          >
+            <button type="button" class="dl-item" data-latex-download="pdf">
+              <span class="dl-icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="size-4">
+                  <path d="M9 1.8H4.4a1 1 0 0 0-1 1v10.4a1 1 0 0 0 1 1h7.2a1 1 0 0 0 1-1V5.4z" />
+                  <path d="M9 1.8v3.6h3.6M6 9.4h4M6 11.4h2.6" />
+                </svg>
+              </span>
+              <span class="dl-text">
+                <span class="dl-title">PDF</span>
+                <span class="dl-note">Opens print dialog with selectable A4 vector text.</span>
+              </span>
+            </button>
+
+            <button type="button" class="dl-item" data-latex-download="tex">
+              <span class="dl-icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="size-4">
+                  <path d="M9 1.8H4.4a1 1 0 0 0-1 1v10.4a1 1 0 0 0 1 1h7.2a1 1 0 0 0 1-1V5.4z" />
+                  <path d="M5.5 9.6 4.2 10.8l1.3 1.2M10.5 9.6l1.3 1.2-1.3 1.2M8.4 9.2l-.8 3.2" />
+                </svg>
+              </span>
+              <span class="dl-text">
+                <span class="dl-title">LaTeX (.tex)</span>
+                <span class="dl-note">Overleaf &amp; pdflatex compatible source file.</span>
+              </span>
+            </button>
+
+            <button type="button" class="dl-item" data-latex-download="copy">
+              <span class="dl-icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="size-4">
+                  <rect x="5.4" y="5.4" width="8.2" height="8.2" rx="1.2" />
+                  <path d="M10.6 5.4V3.6a1.2 1.2 0 0 0-1.2-1.2H3.6a1.2 1.2 0 0 0-1.2 1.2v5.8a1.2 1.2 0 0 0 1.2 1.2h1.8" />
+                </svg>
+              </span>
+              <span class="dl-text">
+                <span class="dl-title" data-latex-copy-label>Copy .tex source</span>
+                <span class="dl-note">Copy the full LaTeX code to your clipboard.</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Two panes: LaTeX CodeMirror editor · live A4 preview -->
+    <div data-view-root data-active-view="edit" class="editor-grid editor-grid--two-pane min-h-0 flex-1">
+      <section
+        class="pane-edit flex min-h-0 flex-col border-line bg-paper"
+        aria-label="LaTeX source code"
+      >
+        <!-- Quick formatting & IDE toolbar -->
+        <div class="latex-toolbar" role="toolbar" aria-label="LaTeX formatting tools">
+          <button type="button" class="latex-tb-btn font-bold" data-latex-wrap="textbf" title="Bold (\textbf{...})">
+            B
+          </button>
+          <button type="button" class="latex-tb-btn italic font-serif" data-latex-wrap="textit" title="Italic (\textit{...})">
+            I
+          </button>
+          <button type="button" class="latex-tb-btn underline" data-latex-wrap="underline" title="Underline (\underline{...})">
+            U
+          </button>
+          <button type="button" class="latex-tb-btn tracking-wider text-[11px]" data-latex-wrap="textsc" title="Small caps (\textsc{...})">
+            Sc
+          </button>
+          <button type="button" class="latex-tb-btn" data-latex-wrap="href" title="Hyperlink (\href{url}{label})">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="size-3.5" aria-hidden="true">
+              <path d="M6.5 9.5a3.2 3.2 0 0 0 4.5 0l2-2a3.2 3.2 0 0 0-4.5-4.5L7.4 4.1M9.5 6.5a3.2 3.2 0 0 0-4.5 0l-2 2a3.2 3.2 0 0 0 4.5 4.5l1.1-1.1" />
+            </svg>
+            <span class="hidden sm:inline">Link</span>
+          </button>
+          <button type="button" class="latex-tb-btn" data-latex-wrap="itemize" title="Bulleted list (\begin{itemize})">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" class="size-3.5" aria-hidden="true">
+              <circle cx="3" cy="4.5" r="0.8" fill="currentColor" />
+              <circle cx="3" cy="8" r="0.8" fill="currentColor" />
+              <circle cx="3" cy="11.5" r="0.8" fill="currentColor" />
+              <path d="M6 4.5h7.5M6 8h7.5M6 11.5h7.5" />
+            </svg>
+            <span class="hidden sm:inline">List</span>
+          </button>
+
+          <span class="latex-tb-sep" aria-hidden="true"></span>
+
+          <button type="button" class="latex-tb-btn" data-latex-action="undo" title="Undo (Ctrl+Z)">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="size-3.5" aria-hidden="true">
+              <path d="M3.5 6.5h6.2a3.3 3.3 0 1 1 0 6.6H7M5.8 4 3.2 6.5 5.8 9" />
+            </svg>
+          </button>
+          <button type="button" class="latex-tb-btn" data-latex-action="redo" title="Redo (Ctrl+Y)">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="size-3.5" aria-hidden="true">
+              <path d="M12.5 6.5H6.3a3.3 3.3 0 1 0 0 6.6H9M10.2 4l2.6 2.5L10.2 9" />
+            </svg>
+          </button>
+          <button type="button" class="latex-tb-btn" data-latex-action="search" title="Find & Replace (Ctrl+F)">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="size-3.5" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.2" />
+              <path d="m10.2 10.2 3 3" />
+            </svg>
+            <span class="hidden md:inline">Find</span>
+          </button>
+        </div>
+
+        <div data-latex-editor class="latex-cm-host min-h-0 flex-1 overflow-hidden"></div>
+
+        <!-- Expandable diagnostics drawer when issues exist -->
+        <div
+          data-latex-diag-list
+          hidden
+          class="max-h-32 overflow-y-auto border-t border-line bg-surface px-3.5 py-2 text-xs"
+        ></div>
+
+        <!-- Status strip -->
+        <div class="latex-status-bar">
+          <div class="flex items-center gap-3">
+            <span class="tabular-nums" data-latex-cursor>Ln 1, Col 1</span>
+            <span class="hidden sm:inline tabular-nums text-ink-faint" data-latex-lines>0 lines</span>
+            <span class="hidden md:inline text-ink-faint">Type \ for autocomplete</span>
+          </div>
+          <button
+            type="button"
+            data-latex-diag-btn
+            class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium transition-colors hover:bg-paper"
+          >
+            <span data-latex-diag-dot class="size-2 rounded-full bg-emerald-500"></span>
+            <span data-latex-diag-label>Ready</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Drag to resize -->
+      <div
+        data-splitter
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="Resize the LaTeX editor panel"
+        tabindex="0"
+        title="Drag to resize · arrow keys to nudge · double-click to reset"
+        class="pane-splitter"
+      >
+        <span class="pane-splitter-grip" aria-hidden="true"></span>
+      </div>
+
+      <!-- Live preview -->
+      <section class="pane-preview min-h-0 overflow-auto bg-paper-sunk" aria-label="Live LaTeX preview">
+        <div class="mx-auto w-full max-w-[920px] px-4 pt-6 pb-28 sm:px-8 lg:pb-10">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <p class="text-xs font-medium text-ink-soft" data-page-count>1 page · A4</p>
+              <span class="hidden sm:inline text-xs text-ink-faint" data-latex-perf></span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="latex-zoom-pill" role="group" aria-label="Preview zoom">
+                <button type="button" class="latex-zoom-btn" data-latex-zoom="fit" aria-pressed="true">
+                  Fit
+                </button>
+                <button type="button" class="latex-zoom-btn" data-latex-zoom="0.75" aria-pressed="false">
+                  75%
+                </button>
+                <button type="button" class="latex-zoom-btn" data-latex-zoom="1" aria-pressed="false">
+                  100%
+                </button>
+                <button type="button" class="latex-zoom-btn" data-latex-zoom="1.25" aria-pressed="false">
+                  125%
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="latex-pages-stage" data-latex-pages>
+            <div class="latex-page-slot sheet-fit rounded-sm shadow-page" data-latex-page="1">
+              <div data-latex-preview class="resume-sheet resume-sheet--live latex-sheet"></div>
+            </div>
+          </div>
+
+          <p
+            class="mt-4 hidden text-center text-[11px] leading-relaxed text-ink-faint"
+            data-page-note
+          >
+            Pages include your print margins and break spacing. Most recruiters prefer a single page.
+          </p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Mobile edit / preview toggle -->
+  <div
+    class="glass fixed bottom-5 left-1/2 z-30 flex -translate-x-1/2 rounded-full p-1 shadow-lift lg:hidden"
+    role="group"
+    aria-label="Panel"
+  >
+    <button
+      type="button"
+      data-view="edit"
+      aria-pressed="true"
+      class="rounded-full bg-surface px-5 py-2 text-xs font-medium text-ink shadow-sm transition-colors"
+    >
+      LaTeX
+    </button>
+    <button
+      type="button"
+      data-view="preview"
+      aria-pressed="false"
+      class="rounded-full px-5 py-2 text-xs font-medium text-ink-muted transition-colors"
+    >
+      Preview
+    </button>
+  </div>
+
+  <div class="print-root"></div>
+</Layout>
+
+<script>
+  import { initLatexEditor } from '../scripts/latex-editor';
+
+  initLatexEditor();
+</script>

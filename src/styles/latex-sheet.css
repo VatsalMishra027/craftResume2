@@ -1,0 +1,329 @@
+/* ---------------------------------------------------------------------------
+   LaTeX A4 sheet styles.
+   Written in mm and pt so the scaled live preview and the printed PDF match
+   1:1. Uses the same .resume-sheet paper envelope as resume.css.
+--------------------------------------------------------------------------- */
+
+.resume-sheet.latex-sheet {
+  padding: var(--lx-pad-top, 13mm) var(--lx-pad-right, 13mm) var(--lx-pad-bottom, 13mm)
+    var(--lx-pad-left, 13mm);
+  font-family: var(--lx-font, "Source Serif 4", Georgia, "Times New Roman", ui-serif, serif);
+  font-size: var(--lx-pt, 10.5pt);
+  line-height: 1.32;
+  color: #14140f;
+  background: #ffffff;
+}
+
+.resume-sheet.latex-sheet.latex-sheet--letter {
+  width: 215.9mm;
+  min-height: 279.4mm;
+}
+
+.latex-sheet > :first-child {
+  margin-top: 0;
+}
+
+/* --- Typography & sizing ------------------------------------------------ */
+.latex-sheet .lx-sz-Huge {
+  font-size: 2.05em;
+  line-height: 1.12;
+  font-weight: 600;
+}
+.latex-sheet .lx-sz-huge {
+  font-size: 1.72em;
+  line-height: 1.15;
+  font-weight: 600;
+}
+.latex-sheet .lx-sz-LARGE {
+  font-size: 1.44em;
+  line-height: 1.18;
+}
+.latex-sheet .lx-sz-Large {
+  font-size: 1.24em;
+  line-height: 1.2;
+}
+.latex-sheet .lx-sz-large {
+  font-size: 1.12em;
+  line-height: 1.24;
+}
+.latex-sheet .lx-sz-normalsize {
+  font-size: 1em;
+}
+.latex-sheet .lx-sz-small {
+  font-size: 0.91em;
+}
+.latex-sheet .lx-sz-footnotesize {
+  font-size: 0.84em;
+}
+.latex-sheet .lx-sz-scriptsize {
+  font-size: 0.76em;
+}
+.latex-sheet .lx-sz-tiny {
+  font-size: 0.68em;
+}
+
+.latex-sheet .lx-bf {
+  font-weight: 700;
+}
+.latex-sheet .lx-it {
+  font-style: italic;
+}
+.latex-sheet .lx-sc {
+  font-variant: small-caps;
+  letter-spacing: 0.03em;
+}
+.latex-sheet .lx-ul {
+  text-decoration: underline;
+  text-underline-offset: 1.5pt;
+}
+.latex-sheet .lx-upper {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.latex-sheet .lx-tt {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+  font-size: 0.92em;
+}
+.latex-sheet .lx-sf {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+.latex-sheet .lx-rm {
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+/* --- Sections & headings ------------------------------------------------ */
+.latex-sheet .lx-section {
+  margin: 3.1mm 0 1.4mm;
+  font-size: 1.12em;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--lx-accent, #14140f);
+  break-after: avoid-page;
+  page-break-after: avoid;
+}
+
+.latex-sheet .lx-section:first-child {
+  margin-top: 0;
+}
+
+.latex-sheet .lx-section--ruled {
+  padding-bottom: 0.6mm;
+  border-bottom: 0.65pt solid currentColor;
+}
+
+.latex-sheet .lx-subsection {
+  margin: 2mm 0 0.8mm;
+  font-size: 1.02em;
+  font-weight: 600;
+  line-height: 1.25;
+  break-after: avoid-page;
+  page-break-after: avoid;
+}
+
+/* --- Paragraphs & alignment --------------------------------------------- */
+.latex-sheet .lx-p {
+  margin: 0 0 1.3mm;
+}
+
+.latex-sheet .lx-center {
+  text-align: center;
+}
+
+.latex-sheet .lx-center .lx-p {
+  margin-bottom: 1.6mm;
+}
+
+.latex-sheet .lx-left {
+  text-align: left;
+}
+
+.latex-sheet .lx-right {
+  text-align: right;
+}
+
+.latex-sheet .lx-hfill-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3mm;
+  width: 100%;
+}
+
+.latex-sheet .lx-hfill-cell:last-child {
+  text-align: right;
+}
+
+/* --- Lists -------------------------------------------------------------- */
+.latex-sheet .lx-list {
+  margin: 0.5mm 0 1.3mm;
+  padding-left: 4.5mm;
+}
+
+.latex-sheet .lx-itemize {
+  list-style-type: disc;
+}
+
+.latex-sheet .lx-itemize--unlisted {
+  list-style: none;
+  padding-left: 0;
+}
+
+.latex-sheet .lx-enumerate {
+  list-style-type: decimal;
+}
+
+.latex-sheet .lx-list li {
+  margin: 0.45mm 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.latex-sheet .lx-list li > .lx-p:last-child {
+  margin-bottom: 0;
+}
+
+.latex-sheet .lx-itemize--unlisted > li {
+  margin-bottom: 1.35mm;
+}
+
+.latex-sheet .lx-itemize--unlisted > li:last-child {
+  margin-bottom: 0;
+}
+
+.latex-sheet .lx-li-custom {
+  list-style: none;
+  display: flex;
+  gap: 2mm;
+}
+
+.latex-sheet .lx-li-label {
+  flex: none;
+  font-weight: 600;
+}
+
+.latex-sheet .lx-li-body {
+  min-width: 0;
+  flex: 1;
+}
+
+/* --- Tables (tabular / tabular*) ---------------------------------------- */
+.latex-sheet .lx-table {
+  border-collapse: collapse;
+  margin: 0.3mm 0 0.7mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.latex-sheet .lx-table--fill {
+  width: 100%;
+  table-layout: auto;
+}
+
+.latex-sheet .lx-td {
+  padding: 0.2mm 0;
+  vertical-align: top;
+}
+
+.latex-sheet .lx-align-left {
+  text-align: left;
+}
+
+.latex-sheet .lx-align-center {
+  text-align: center;
+}
+
+.latex-sheet .lx-align-right {
+  text-align: right;
+  padding-left: 4mm;
+  white-space: nowrap;
+}
+
+.latex-sheet .lx-tr-top-ruled td {
+  border-top: 0.6pt solid #14140f;
+  padding-top: 0.7mm;
+}
+
+.latex-sheet .lx-tr-ruled td {
+  border-bottom: 0.5pt solid #8a867c;
+  padding-bottom: 0.7mm;
+}
+
+.latex-sheet .lx-minipage-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4mm;
+  width: 100%;
+}
+
+.latex-sheet .lx-minipage {
+  display: block;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.latex-sheet .lx-multicols {
+  column-gap: 5mm;
+  margin: 0.5mm 0 1.3mm;
+}
+
+/* --- Misc elements ------------------------------------------------------ */
+.latex-sheet .lx-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .latex-sheet .lx-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 1.5pt;
+  }
+}
+
+.latex-sheet .lx-rule {
+  border: 0;
+  border-top: 0.6pt solid currentColor;
+  margin: 1.4mm 0;
+}
+
+.latex-sheet .lx-vspace {
+  display: block;
+}
+
+.latex-sheet .lx-quad {
+  display: inline-block;
+  width: 1em;
+}
+
+.latex-sheet .lx-qquad {
+  display: inline-block;
+  width: 2em;
+}
+
+.latex-sheet .lx-icon {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  vertical-align: -0.12em;
+  margin-right: 0.25em;
+}
+
+.latex-sheet .lx-page-break {
+  display: block;
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Minipage handles its own wrapper styles above */
+
+@media print {
+  .resume-sheet.latex-sheet {
+    box-shadow: none !important;
+  }
+
+  .latex-sheet .lx-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+}
