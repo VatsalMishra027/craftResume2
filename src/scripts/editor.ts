@@ -43,6 +43,7 @@ import {
   printResumeIframe,
 } from '../lib/export';
 import type { ExportSection } from '../lib/export';
+import { resumeToLatex } from '../lib/latex';
 import { fitSheet } from '../lib/fit';
 import { SECTION_KEYS as SECTIONS } from '../lib/types';
 import type {
@@ -1758,6 +1759,18 @@ export function initEditor(): void {
     downloadBlob(blob, exportFilename(data, 'docx'));
   }
 
+  function downloadLatex(): void {
+    const tex = resumeToLatex(data);
+    const blob = new Blob([tex], { type: 'application/x-tex;charset=utf-8' });
+    downloadBlob(blob, exportFilename(data, 'tex'));
+  }
+
+  document.querySelector<HTMLAnchorElement>('[data-open-latex]')?.addEventListener('click', () => {
+    window.clearTimeout(saveTimer);
+    data.coverLetter = loadResume().coverLetter;
+    saveResume(data);
+  });
+
   let copyTimer: number | undefined;
 
   async function copyEverything(): Promise<void> {
@@ -1782,6 +1795,9 @@ export function initEditor(): void {
       const kind = button.dataset.download;
       if (kind === 'docx') {
         downloadWord();
+        closeMenus();
+      } else if (kind === 'tex') {
+        downloadLatex();
         closeMenus();
       } else if (kind === 'copy') {
         // The menu stays open so the "Copied" confirmation is actually seen.

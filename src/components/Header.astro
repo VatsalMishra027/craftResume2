@@ -3,7 +3,7 @@ import Logo from './Logo.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
-  active?: 'templates' | 'cover' | 'how' | 'import' | null;
+  active?: 'templates' | 'cover' | 'how' | 'import' | 'latex' | null;
 }
 const { active = null } = Astro.props;
 
@@ -11,16 +11,17 @@ const links = [
   { href: '/templates', label: 'Resume templates', key: 'templates' },
   { href: '/cover-letter-templates', label: 'Cover letters', key: 'cover' },
   { href: '/import', label: 'Import resume', key: 'import' },
+  { href: '/latex', label: 'LaTeX editor', key: 'latex' },
   { href: '/#how', label: 'How it works', key: 'how' },
 ];
 ---
 
 <header class="site-header glass-bar glass-edge sticky top-0 z-40">
-  <div class="shell flex h-16 items-center justify-between gap-3 sm:gap-6">
+  <div class="shell flex h-16 items-center justify-between gap-3 lg:gap-6">
     <Logo />
 
     <nav
-      class="site-nav relative hidden items-center gap-1 text-sm text-ink-soft sm:flex"
+      class="site-nav relative hidden items-center gap-0.5 text-sm text-ink-soft lg:flex"
       aria-label="Main"
       data-site-nav
     >
@@ -31,7 +32,7 @@ const links = [
             href={link.href}
             aria-current={active === link.key ? 'page' : undefined}
             class:list={[
-              'nav-link rounded-full px-3.5 py-2 hover:text-ink',
+              'nav-link whitespace-nowrap rounded-full px-3 py-2 hover:text-ink',
               active === link.key && 'text-ink font-medium',
             ]}
           >
@@ -45,7 +46,7 @@ const links = [
       <span class="flex max-[399px]:hidden"><ThemeToggle /></span>
       <a
         href="/editor"
-        class="cta-btn inline-flex h-9 items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-medium text-paper"
+        class="cta-btn inline-flex h-9 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-medium text-paper"
       >
         <span class="hidden min-[400px]:inline">Build my resume</span>
         <span class="min-[400px]:hidden">Build</span>
@@ -53,7 +54,7 @@ const links = [
       </a>
       <button
         type="button"
-        class="menu-btn grid size-9 place-items-center rounded-full border border-line-strong text-ink sm:hidden"
+        class="menu-btn grid size-9 place-items-center rounded-full border border-line-strong text-ink lg:hidden"
         aria-label="Open menu"
         aria-expanded="false"
         aria-controls="mobile-nav"
@@ -67,7 +68,7 @@ const links = [
     </div>
   </div>
 
-  <nav id="mobile-nav" class="mobile-nav sm:hidden" aria-label="Mobile" data-mobile-nav hidden>
+  <nav id="mobile-nav" class="mobile-nav lg:hidden" aria-label="Mobile" data-mobile-nav hidden>
     <ul class="shell flex flex-col py-2">
       {
         links.map((link) => (
@@ -340,7 +341,7 @@ const links = [
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') setOpen(false);
     });
-    window.matchMedia('(min-width: 640px)').addEventListener('change', () => setOpen(false));
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', () => setOpen(false));
   }
 
   if (nav && blob) {
